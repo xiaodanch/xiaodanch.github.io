@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 900" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6b82"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1f2a40" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <!-- background -->
+  <rect x="0" y="0" width="640" height="900" fill="#ffffff"/>
+
+  <!-- title -->
+  <text x="320" y="38" font-size="19" font-weight="700" fill="#1f2a40" text-anchor="middle">PBFM 训练技术路线 · 四模块耦合</text>
+
+  <!-- ============ Box 1 ============ -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="58" width="560" height="152" rx="12" fill="#EAF2FC" stroke="#BBD4F1" stroke-width="1.5"/>
+    <rect x="40" y="58" width="7" height="152" rx="3.5" fill="#3B7DD8"/>
+    <text x="60" y="88" font-size="15" font-weight="700" fill="#2C5FA8">① 流匹配主干（OT-CFM + σ<tspan dy="3.5" font-size="10.5">min</tspan>）</text>
+    <circle cx="64" cy="111" r="2.4" fill="#3B7DD8"/>
+    <text x="76" y="116" font-size="13" fill="#33415E">线性插值路径：<tspan font-style="italic">ψ</tspan><tspan dy="3.5" font-size="10.5">t</tspan><tspan dy="-3.5"> = (1 − (1−</tspan>σ<tspan dy="3.5" font-size="10.5">min</tspan><tspan dy="-3.5">)t)·x</tspan><tspan dy="3.5" font-size="10.5">0</tspan><tspan dy="-3.5"> + t·x</tspan><tspan dy="3.5" font-size="10.5">1</tspan></text>
+    <circle cx="64" cy="143" r="2.4" fill="#3B7DD8"/>
+    <text x="76" y="148" font-size="13" fill="#33415E">条件速度场 u<tspan dy="3.5" font-size="10.5">t</tspan><tspan dy="-3.5">(x | x</tspan><tspan dy="3.5" font-size="10.5">1</tspan><tspan dy="-3.5">)，噪声下限 σ</tspan><tspan dy="3.5" font-size="10.5">min</tspan><tspan dy="-3.5"> 决定残差精度天花板</tspan></text>
+    <circle cx="64" cy="175" r="2.4" fill="#3B7DD8"/>
+    <text x="76" y="180" font-size="13" fill="#33415E">σ<tspan dy="3.5" font-size="10.5">min</tspan><tspan dy="-3.5"> ≲ R</tspan><tspan dy="3.5" font-size="10.5">min</tspan><tspan dy="-3.5">：噪声下限必须低于目标残差水平</tspan></text>
+  </g>
+
+  <!-- arrow 1 -->
+  <line x1="320" y1="212" x2="320" y2="266" stroke="#5b6b82" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="336" y="247" font-size="12.5" fill="#5b6b82">产生中间样本 x<tspan dy="3" font-size="10">t</tspan></text>
+
+  <!-- ============ Box 2 ============ -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="270" width="560" height="152" rx="12" fill="#E9F7F2" stroke="#B8E4D6" stroke-width="1.5"/>
+    <rect x="40" y="270" width="7" height="152" rx="3.5" fill="#2FA88A"/>
+    <text x="60" y="300" font-size="15" font-weight="700" fill="#1F7A62">② Unrolling 展开（K 步 ODE 推进 t → 1）</text>
+    <circle cx="64" cy="323" r="2.4" fill="#2FA88A"/>
+    <text x="76" y="328" font-size="13" fill="#33415E">把中间样本 x<tspan dy="3.5" font-size="10.5">t</tspan><tspan dy="-3.5"> 沿 ODE 推到底，得到终点估计 x̂</tspan><tspan dy="3.5" font-size="10.5">1</tspan></text>
+    <circle cx="64" cy="355" r="2.4" fill="#2FA88A"/>
+    <text x="76" y="360" font-size="13" fill="#33415E">残差算在 x̂<tspan dy="3.5" font-size="10.5">1</tspan><tspan dy="-3.5"> 上 → 缓解 Jensen gap（修复 train-test mismatch）</tspan></text>
+    <circle cx="64" cy="387" r="2.4" fill="#2FA88A"/>
+    <text x="76" y="392" font-size="13" fill="#33415E">课程学习：K 从 1 逐步增加；仅末步反传，显存 O(n) → O(1)</text>
+  </g>
+
+  <!-- arrow 2 -->
+  <line x1="320" y1="424" x2="320" y2="478" stroke="#5b6b82" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="336" y="459" font-size="12.5" fill="#5b6b82">得到终点估计 x̂<tspan dy="3" font-size="10">1</tspan></text>
+
+  <!-- ============ Box 3 ============ -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="482" width="560" height="152" rx="12" fill="#FDF2E6" stroke="#F0D3AC" stroke-width="1.5"/>
+    <rect x="40" y="482" width="7" height="152" rx="3.5" fill="#D98A3D"/>
+    <text x="60" y="512" font-size="15" font-weight="700" fill="#A8621F">③ 残差计算 R(x̂<tspan dy="3.5" font-size="10.5">1</tspan>)</text>
+    <circle cx="64" cy="535" r="2.4" fill="#D98A3D"/>
+    <text x="76" y="540" font-size="13" fill="#33415E">稳态 PDE：有限差分（Darcy）</text>
+    <circle cx="64" cy="567" r="2.4" fill="#D98A3D"/>
+    <text x="76" y="572" font-size="13" fill="#33415E">时变 PDE：FFT（Kolmogorov）｜点式代数约束（Dynamic Stall）</text>
+    <circle cx="64" cy="599" r="2.4" fill="#D98A3D"/>
+    <text x="76" y="604" font-size="13" fill="#33415E">时间加权 t<tspan dy="3.5" font-size="10.5">p</tspan><tspan dy="-3.5">（p=1），对 t→0 的不准预测降权</tspan></text>
+  </g>
+
+  <!-- arrow 3 -->
+  <line x1="320" y1="636" x2="320" y2="690" stroke="#5b6b82" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="336" y="671" font-size="12.5" fill="#5b6b82">得到损失 L<tspan dy="3" font-size="10">FM</tspan> 与 L<tspan dy="3" font-size="10">R</tspan></text>
+
+  <!-- ============ Box 4 ============ -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="694" width="560" height="152" rx="12" fill="#F2EDFA" stroke="#D8C9EF" stroke-width="1.5"/>
+    <rect x="40" y="694" width="7" height="152" rx="3.5" fill="#8A63C9"/>
+    <text x="60" y="724" font-size="15" font-weight="700" fill="#5E4196">④ ConFIG 梯度合成</text>
+    <circle cx="64" cy="747" r="2.4" fill="#8A63C9"/>
+    <text x="76" y="752" font-size="13" fill="#33415E">正交投影剥离冲突分量 → 单位化 O 与 U → 合成中间方向 g<tspan dy="3.5" font-size="10.5">v</tspan></text>
+    <circle cx="64" cy="779" r="2.4" fill="#8A63C9"/>
+    <text x="76" y="784" font-size="13" fill="#33415E">g<tspan dy="3.5" font-size="10.5">update</tspan><tspan dy="-3.5"> = (g</tspan><tspan dy="3.5" font-size="10.5">FM</tspan><tspan dy="-3.5">·g</tspan><tspan dy="3.5" font-size="10.5">v</tspan><tspan dy="-3.5"> + g</tspan><tspan dy="3.5" font-size="10.5">R</tspan><tspan dy="-3.5">·g</tspan><tspan dy="3.5" font-size="10.5">v</tspan><tspan dy="-3.5">) · g</tspan><tspan dy="3.5" font-size="10.5">v</tspan></text>
+    <circle cx="64" cy="811" r="2.4" fill="#8A63C9"/>
+    <text x="76" y="816" font-size="13" fill="#33415E">保证 g<tspan dy="3.5" font-size="10.5">update</tspan><tspan dy="-3.5">·g</tspan><tspan dy="3.5" font-size="10.5">FM</tspan><tspan dy="-3.5"> &gt; 0 且 g</tspan><tspan dy="3.5" font-size="10.5">update</tspan><tspan dy="-3.5">·g</tspan><tspan dy="3.5" font-size="10.5">R</tspan><tspan dy="-3.5"> &gt; 0（帕累托下降）</tspan></text>
+  </g>
+
+  <!-- bottom note -->
+  <rect x="60" y="868" width="520" height="26" rx="13" fill="#F4F6FA" stroke="#DCE2EC"/>
+  <text x="320" y="885" font-size="12" fill="#5b6b82" text-anchor="middle">因果链：噪声下限（σ<tspan dy="3" font-size="9.6">min</tspan>）→ 展开（Unrolling）→ 时间加权 → ConFIG —— 任意去掉一块，方案即退化</text>
+</svg>
